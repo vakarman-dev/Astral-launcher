@@ -1,0 +1,13 @@
+{
+  "format": "astral.theme",
+  "v": 1,
+  "appearance": {
+    "theme": "aurora",
+    "accent": "#99E9FD",
+    "motion": true,
+    "speed": 0.9,
+    "dense": false,
+    "compact": false
+  },
+  "wallpaper": ""
+}

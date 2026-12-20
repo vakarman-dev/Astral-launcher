@@ -1,0 +1,18 @@
+{
+  "bundle": {
+    "targets": ["nsis", "msi"],
+    "windows": {
+      "nsis": {
+        "installMode": "both",
+        "languages": ["English", "Russian"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "template": "installer/astral.nsi"
+      },
+      "wix": {
+        "upgradeCode": "18CCFE45-7DED-5539-867A-19E60D143C3E",
+        "language": ["en-US", "ru-RU"]
+      }
+    }
+  }
+}

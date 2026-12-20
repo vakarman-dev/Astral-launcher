@@ -1,0 +1,35 @@
+{
+  "name": "astral",
+  "version": "0.2.0",
+  "description": "ASTRAL Launcher for Minecraft Java Edition",
+  "scripts": {
+    "test": "vitest run",
+    "tauri": "tauri",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "e2e": "node tests/ui.mjs",
+    "e2e:beyond": "npm run build && node tests/beyond.mjs",
+    "check": "npm run build && npm test && node tests/ui.mjs && node tests/beyond.mjs && node tests/localization.mjs && cargo test --locked --release --manifest-path src-tauri/Cargo.toml",
+    "e2e:languages": "node tests/localization.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/orbitron": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

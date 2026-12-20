@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.env*
+*.pfx
+*.pem
+*.key
+.DS_Store
+*.AppImage
+*.deb
+*.msi
+*.exe
+*.zip
+fabric/target/

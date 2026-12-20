@@ -1,0 +1,32 @@
+# Put the release ZIP next to this recipe. Validate it with SHA256SUMS first.
+pkgname=astral-launcher
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Independent desktop launcher for Minecraft Java Edition'
+arch=(x86_64)
+license=(MIT)
+depends=(webkit2gtk-4.1 gtk3 glibc gcc-libs libsecret xdg-desktop-portal xdg-utils ca-certificates)
+makedepends=(rust nodejs npm pkgconf librsvg openssl patchelf)
+optdepends=('gnome-keyring: Secret Service provider for sign-in'
+            'xdg-desktop-portal-gtk: file dialogs on GTK desktops')
+source=("ASTRAL-Launcher-v${pkgver}.zip")
+# Local archive includes this recipe. Use updpkgsums on the external copy.
+sha256sums=('SKIP')
+build() {
+  cd "$srcdir/ASTRAL-Launcher-v$pkgver"
+  npm ci
+  npm run tauri build -- --no-bundle
+}
+check() {
+  cd "$srcdir/ASTRAL-Launcher-v$pkgver"
+  npm test
+  cargo test --locked --manifest-path src-tauri/Cargo.toml --release
+}
+package() {
+  cd "$srcdir/ASTRAL-Launcher-v$pkgver"
+  install -Dm755 src-tauri/target/release/astral "$pkgdir/usr/bin/astral"
+  install -Dm644 packaging/arch/astral.desktop "$pkgdir/usr/share/applications/astral.desktop"
+  install -Dm644 public/astral.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/astral.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 licenses/*.txt -t "$pkgdir/usr/share/licenses/$pkgname"
+}

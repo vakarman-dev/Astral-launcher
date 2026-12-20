@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ASTRAL Launcher
+Comment=Minecraft Java Edition launcher
+Comment[ru]=Лаунчер Minecraft Java Edition
+Exec=astral
+Icon=astral
+Terminal=false
+StartupWMClass=astral
+Categories=Game;

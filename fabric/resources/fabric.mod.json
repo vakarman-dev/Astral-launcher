@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "astral_cosmetics",
+  "version": "0.2.0",
+  "name": "ASTRAL Cosmetics",
+  "description": "Client-side wardrobe from ASTRAL Studio. Only visible to the local player.",
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["astral-cosmetics.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21"
+  }
+}

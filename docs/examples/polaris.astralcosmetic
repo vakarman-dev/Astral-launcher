@@ -1,0 +1,17 @@
+{
+  "format": "astral.cosmetic",
+  "v": 1,
+  "item": {
+    "name": "Polaris",
+    "id": "polaris",
+    "slot": "hat",
+    "anchor": "head",
+    "parts": [
+      { "center": [0,-4.7,0], "size": [9.5,0.65,9.5], "color": "#372866" },
+      { "center": [0,-5.1,0], "size": [8,0.5,8], "color": "#7561D9" },
+      { "center": [0,-5.95,0], "size": [6.8,1.4,6.8], "color": "#503FA2" },
+      { "center": [0,-5.35,3.8], "size": [1.4,1.4,0.65], "color": "#72E3C5", "rotation": [0,0,45] },
+      { "center": [0,-5.35,4.2], "size": [0.7,0.7,0.25], "color": "#DBFFFF", "rotation": [0,0,45] }
+    ]
+  }
+}

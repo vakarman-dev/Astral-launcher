@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WiX 3 subset supported by wixl 0.103. Windows builds use Tauri WiX. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="16F43B85-FA5B-5EDB-B4BC-779530A7C805"
+           Name="ASTRAL Launcher" Language="1033" Version="0.2.0"
+           Manufacturer="ASTRAL Launcher" UpgradeCode="18CCFE45-7DED-5539-867A-19E60D143C3E">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ASTRAL Launcher is already installed."/>
+    <Media Id="1" Cabinet="astral.cab" EmbedCab="yes"/>
+    <Icon Id="AppIcon.exe" SourceFile="astral.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.exe"/>
+    <Property Id="WEBVIEW2">
+      <RegistrySearch Id="WebView2System" Root="HKLM" Type="raw" Win64="no"
+                      Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv"/>
+    </Property>
+    <Property Id="WEBVIEW2USER">
+      <RegistrySearch Id="WebView2User" Root="HKCU" Type="raw" Win64="no"
+                      Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv"/>
+    </Property>
+    <Condition Message="Install Microsoft Edge WebView2 Evergreen Runtime before installing ASTRAL Launcher.">
+      Installed OR WEBVIEW2 OR WEBVIEW2USER
+    </Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="ASTRAL Launcher">
+          <Component Id="MainExecutable" Guid="AA909842-DA73-54B1-B0FA-467E5F2B2FA4" Win64="yes">
+            <File Id="LauncherExe" Name="astral.exe" Source="astral.exe" KeyPath="yes">
+              <Shortcut Id="LauncherStart" Name="ASTRAL Launcher" Directory="ProgramMenuFolder"
+                        Advertise="yes" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon.exe" IconIndex="0"/>
+            </File>
+          </Component>
+          <Component Id="WebViewLoader" Guid="A1C2F4DF-2522-5D51-A300-8A67AF3E2D41" Win64="yes">
+            <File Id="LoaderDll" Name="WebView2Loader.dll" Source="WebView2Loader.dll" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Main" Title="ASTRAL Launcher" Level="1">
+      <ComponentRef Id="MainExecutable"/>
+      <ComponentRef Id="WebViewLoader"/>
+    </Feature>
+  </Product>
+</Wix>
