@@ -1,3 +1,6 @@
+«[!IMPORTANT]
+ASTRAL Launcher 0.2.0 is currently in development preview. Prebuilt Windows (.exe) and Linux (.AppImage) packages are not yet available. You can build the launcher from source using the instructions below. Official binaries will be published in the GitHub Releases section once the builds are ready.»
+
 # ASTRAL Launcher 0.2.0 · Beyond Update
 
 Настольное приложение для Minecraft Java Edition на Windows и Linux x86‑64. Лаунчер объединяет изолированные сборки, менеджер дополнений, локальные профили и мастерскую внешнего вида. Стек проекта — Rust, Tauri 2, React, TypeScript, CSS и JSON. Исходники собираются из локального каталога без подключения GitHub.
